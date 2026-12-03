@@ -52,8 +52,10 @@ row 6   TRÒ CHUYỆN ĐẦU NGÀY                          <- next category
 ```
 
 Blocks sit side by side and each spans about 6 columns (A:F, G:L, M:R, S:Y,
-Z:AE). The exact spans are read from the merged ranges of the title row, so a
-block that is one column wider or narrower still parses.
+Z:AE). A block starts at its title (a merged range or a lone cell) and runs up
+to the next block's title, so a block that is one column wider or narrower
+still parses. The title merge alone does not give the span: the first title of
+a section is often merged over A:D while its fields run to F.
 
 ### How rows are classified
 
@@ -72,11 +74,12 @@ are mapped **by label**, not by column position:
 | Label in the content file | Output column |
 |---------------------------|---------------|
 | `Tiêu chuẩn` | B — CHUẨN/MỤC TIÊU CHƯƠNG |
-| `Mục tiêu bài` | C — MỤC TIÊU BÀI, and the summary table |
+| `Mục tiêu bài` | C — one row per objective, and the summary table |
 | `Tiêu chí thành công` | D — TIÊU CHÍ THÀNH CÔNG |
 | `Tài liệu học tập` / `Đồ dùng` | E — TÀI LIỆU HỌC TẬP, CHUẨN BỊ |
 | `Hoạt động` | F, H, I — see below |
 | `Giáo viên chuẩn bị` | E, when the block has no materials column |
+| `Phương thức tổ chức` | G — PHƯƠNG THỨC TỔ CHỨC (optional, see Step 4) |
 | `GV SOẠN` / `Giáo viên soạn` | teacher name (not written to the output) |
 
 Blocks with an empty title or no `Hoạt động` text are skipped — the content
@@ -172,7 +175,7 @@ name, for the teacher to fill in.
 One sheet per weekday, named `Thứ <n>_<DD.MM.YYYY>`:
 
 ```
-Row 1      GIÁO ÁN                         (Cambria 18pt bold, height 48)
+Row 1      GIÁO ÁN                         (Calibri 28pt, height 48)
 Row 2      Dành cho thứ n, ngày DD/MM/YYYY (gray #5A5A5A bold)
 Row 3      Theme                           (white on red #CC0000)
 Row 4      Cơ sở: ...
@@ -181,27 +184,41 @@ Row 6      Lớp: ...
 Row 7      Các hoạt động trong ngày:       (green #B6D7A8)
 Row 8      STT | Loại hoạt động | Tên hoạt động | Mục tiêu hoạt động (D:I)
 Rows 9-N   One summary row per activity
-Rows N+1,2 Detail header, 2 rows          (navy #1F3864, F:G merged on row 1)
-Rows N+3+  One block per activity
-Last row   Suy ngẫm về dạy & học:
+Row N+1    Detail header                   (white Calibri 12pt bold on navy #1F3864)
+Rows N+2+  One block per activity
+Last row   Suy ngẫm về dạy & học: ...      (red bold, with the reflection questions)
 ```
+
+Text is Calibri 11pt, aligned to the top, with thin borders throughout.
 
 ### Detail block
 
-A block is as tall as the activity has phases. Column F holds one phase per
-row; every other column is merged down the whole block.
+A block has one row per teaching phase or per objective, whichever is more.
+Columns C, D, F and G hold one item per row; A, B, E, H and I are merged down
+the whole block.
 
-| Column | Content |
-|--------|---------|
-| A | `<Loại hoạt động>\n<Tên hoạt động>` |
-| B | CHUẨN/MỤC TIÊU CHƯƠNG |
-| C | MỤC TIÊU BÀI/ MỤC TIÊU HOẠT ĐỘNG |
-| D | TIÊU CHÍ THÀNH CÔNG |
-| E | TÀI LIỆU HỌC TẬP, CHUẨN BỊ |
-| F | One teaching phase |
-| G | Mục tiêu hướng tới — `MT1, MT2, ...`, one per objective, max 4 |
-| H | ĐÁNH GIÁ |
-| I | PHÂN HÓA |
+| Column | Header | Content |
+|--------|--------|---------|
+| A | HOẠT ĐỘNG | Activity name as in the summary table (bold) |
+| B | CHUẨN/MỤC TIÊU CHƯƠNG | `Tiêu chuẩn` |
+| C | MỤC TIÊU BÀI/ MỤC TIÊU HOẠT ĐỘNG | One objective per row: `MT1: ...`, `MT2: ...` |
+| D | TIÊU CHÍ THÀNH CÔNG | Criterion next to its objective, or all criteria merged (see below) |
+| E | TÀI LIỆU HỌC TẬP, CHUẨN BỊ | Materials |
+| F | CÁC BƯỚC TỔ CHỨC HOẠT ĐỘNG | One teaching phase per row |
+| G | PHƯƠNG THỨC TỔ CHỨC | One method per phase row (see below) |
+| H | ĐÁNH GIÁ | Assessment section of `Hoạt động` |
+| I | PHÂN HÓA-GIÀN GIÁO | Differentiation section of `Hoạt động` |
+
+Objectives and criteria are split into items one per line. A line starting in
+lowercase continues the item above it, since long items are sometimes
+hard-wrapped (`Làm quen với giai điệu và nhịp\nđiệu mới`). When the two lists
+have the same number of items, each criterion sits next to its objective;
+otherwise the whole criteria text fills D as one merged cell.
+
+Column G pairs with the phases the same way, from an optional
+`Phương thức tổ chức` field. The content workbook does not carry that field
+today, so every phase row gets `Dạy học trực tiếp, Dạy học truy vấn`; so does
+the placeholder row of an activity with no content.
 
 Row heights are left unset so Excel auto-fits the wrapped text on open.
 

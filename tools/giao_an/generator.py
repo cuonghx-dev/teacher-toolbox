@@ -55,34 +55,46 @@ SKIP_KEYWORDS = [
 # ============================================================
 # STYLES
 # ============================================================
-MEDIUM_SIDE = Side(style='medium')
 THIN_SIDE = Side(style='thin')
-BORDER_MEDIUM = Border(left=MEDIUM_SIDE, right=MEDIUM_SIDE, top=MEDIUM_SIDE, bottom=MEDIUM_SIDE)
 BORDER_THIN = Border(left=THIN_SIDE, right=THIN_SIDE, top=THIN_SIDE, bottom=THIN_SIDE)
 
-FONT_TITLE = Font(name='Cambria', size=18, bold=True, color='FF000000')
-FONT_THEME = Font(name='Cambria', size=10, color='FFFFFFFF')
-FONT_NORMAL = Font(name='Cambria', size=10, color='FF000000')
-FONT_BOLD = Font(name='Cambria', size=10, bold=True, color='FF000000')
-FONT_GRAY_BOLD = Font(name='Cambria', size=10, bold=True, color='FF5A5A5A')
-FONT_WHITE_BOLD = Font(name='Cambria', size=10, bold=True, color='FFFFFFFF')
-FONT_FOOTER = Font(name='Cambria', size=11, bold=True)
+FONT_TITLE = Font(name='Calibri', size=28, color='FF000000')
+FONT_THEME = Font(name='Calibri', size=11, color='FFFFFFFF')
+FONT_NORMAL = Font(name='Calibri', size=11, color='FF000000')
+FONT_BOLD = Font(name='Calibri', size=11, bold=True, color='FF000000')
+FONT_GRAY_BOLD = Font(name='Calibri', size=11, bold=True, color='FF5A5A5A')
+FONT_HEADER = Font(name='Calibri', size=12, bold=True, color='FFFFFFFF')
+FONT_FOOTER = Font(name='Calibri', size=11, bold=True, color='FFFF0000')
 
 FILL_RED = PatternFill(start_color='FFCC0000', end_color='FFCC0000', fill_type='solid')
 FILL_GREEN = PatternFill(start_color='FFB6D7A8', end_color='FFB6D7A8', fill_type='solid')
 FILL_NAVY = PatternFill(start_color='FF1F3864', end_color='FF1F3864', fill_type='solid')
 
 ALIGN_CENTER = Alignment(horizontal='center', vertical='center', wrap_text=True)
-ALIGN_LEFT_CENTER = Alignment(vertical='center', wrap_text=True)
+ALIGN_CENTER_TOP = Alignment(horizontal='center', vertical='top', wrap_text=True)
 ALIGN_LEFT_TOP = Alignment(horizontal='left', vertical='top', wrap_text=True)
 
 DEFAULT_LOCATION = 'Trường mầm non Vinschool Times City T1 - T2'
 
-# Column widths of the output sheet (col I keeps the default width).
 COLUMN_WIDTHS = {
-    'A': 19.6, 'B': 25.9, 'C': 35.0, 'D': 26.1,
-    'E': 34.0, 'F': 83.1, 'G': 21.4, 'H': 25.9, 'J': 8.9,
+    'A': 12.63, 'B': 19.5, 'C': 20.5, 'D': 21.75, 'E': 26.63,
+    'F': 41.75, 'G': 24.88, 'H': 29.5, 'I': 42.25,
 }
+
+DETAIL_HEADERS = [
+    'HOẠT ĐỘNG', 'CHUẨN/MỤC TIÊU CHƯƠNG', 'MỤC TIÊU BÀI/ MỤC TIÊU HOẠT ĐỘNG',
+    'TIÊU CHÍ THÀNH CÔNG', 'TÀI LIỆU HỌC TẬP, CHUẨN BỊ',
+    'CÁC BƯỚC TỔ CHỨC HOẠT ĐỘNG', 'PHƯƠNG THỨC TỔ CHỨC', 'ĐÁNH GIÁ',
+    'PHÂN HÓA-GIÀN GIÁO',
+]
+
+# Column G when the content file names no organisation method.
+DEFAULT_METHOD = 'Dạy học trực tiếp, Dạy học truy vấn'
+
+FOOTER_TEXT = (
+    'Suy ngẫm về dạy & học: Trẻ đã học được gì? Mục tiêu nào đạt/chưa đạt? '
+    'Trẻ gặp khó khăn ở đâu? Lần tổ chức tiếp theo cần điều chỉnh điều gì?'
+)
 
 # Fallback column spans of the 5 activity blocks, used when the activity
 # title row has no merged ranges to read the spans from.
@@ -102,6 +114,8 @@ FIELD_LABELS = {
     'các bước tổ chức': 'steps',
     'tài liệu học tập': 'materials',
     'đồ dùng': 'materials',
+    'phương thức tổ chức': 'method',
+    'phương thức': 'method',
 }
 
 # Labels that mark the start of the header row of an activity block.
@@ -119,16 +133,6 @@ TYPE_TO_CATEGORY = {
     'hoạt động tập thể': 'hoạt động thể chất',
     'hoạt động thể chất': 'hoạt động thể chất',
     'thể chất': 'hoạt động thể chất',
-}
-
-# Category header -> label used in column A of the detail table.
-CATEGORY_TITLES = {
-    'trò chuyện đầu ngày': 'Trò chuyện đầu ngày',
-    'hoạt động chính': 'Hoạt động chính',
-    'tiếng việt': 'Hoạt động Tiếng Việt',
-    'chơi theo chủ đề': 'Chơi theo chủ đề',
-    'hoạt động ngoài trời': 'Hoạt động ngoài trời',
-    'hoạt động thể chất': 'Hoạt động thể chất',
 }
 
 # A numbered line in the "Hoạt động" field starts a new phase (= a new row
@@ -149,6 +153,8 @@ SECTION_HEADINGS = [
 ]
 
 NUMBERED_LINE = re.compile(r'^\s*([IVX]+|\d+)\s*[\.\)]\s*(.*)$')
+LIST_BULLET = re.compile(r'^[•\-\+\*–]\s*')
+OBJECTIVE_LABEL = re.compile(r'^MT\s*\d+\s*[:.]?\s*', re.IGNORECASE)
 ACTIVITY_TITLE = re.compile(r'^\s*hoạt động\s*\d+\s*[:.]?\s*(.*)$', re.IGNORECASE)
 # A week header may carry the theme after the number: "TUẦN 1- GIA ĐÌNH".
 WEEK_HEADER = re.compile(r'^\s*tuần\s*(\d+)\s*(?:[-–:].*)?$', re.IGNORECASE)
@@ -212,15 +218,24 @@ def is_section_header(ws, row, last_col):
 
 
 def block_spans(ws, title_row, last_col):
-    """Column spans of the activity blocks, read from the title row merges."""
-    spans = sorted(
-        (m.min_col, m.max_col)
-        for m in ws.merged_cells.ranges
+    """Column spans of the activity blocks of a title row.
+
+    A block starts at its title (a merged range or a lone cell) and runs up
+    to the next block's title. The merges alone are not enough: a title may
+    be merged over fewer columns than its fields (A2:D2 over fields A:F).
+    """
+    starts = {
+        m.min_col for m in ws.merged_cells.ranges
         if m.min_row == title_row and m.max_row == title_row
-    )
-    if not spans:
-        spans = [(lo, hi) for lo, hi in DEFAULT_BLOCK_SPANS if lo <= last_col]
-    return spans
+    }
+    starts |= {
+        col for col in range(1, last_col + 1)
+        if ws.cell(row=title_row, column=col).value is not None
+    }
+    if not starts:
+        return [(lo, hi) for lo, hi in DEFAULT_BLOCK_SPANS if lo <= last_col]
+    starts = sorted(starts)
+    return [(lo, hi - 1) for lo, hi in zip(starts, starts[1:] + [last_col + 1])]
 
 
 def split_steps(text):
@@ -361,6 +376,7 @@ def parse_block(ws, title_row, header_row, data_row, min_col, max_col):
         'objectives': fields.get('objectives', ''),
         'criteria': fields.get('criteria', ''),
         'materials': fields.get('materials') or fields.get('prep', ''),
+        'method': fields.get('method', ''),
         'phases': phases,
         'assessment': assessment,
         'differentiation': differentiation,
@@ -542,107 +558,126 @@ def write_summary_table(ws, entries, start_row):
     for col, header in enumerate(['STT', 'Loại hoạt động', 'Tên hoạt động', 'Mục tiêu hoạt động'], start=1):
         if col == 4:
             ws.merge_cells(start_row=r, start_column=4, end_row=r, end_column=9)
-        apply_style(ws.cell(row=r, column=col, value=header),
-                    FONT_BOLD, alignment=ALIGN_CENTER, border=BORDER_MEDIUM)
-    style_range(ws, r, r, 5, 9, border=BORDER_MEDIUM)
+        apply_style(ws.cell(row=r, column=col, value=header), FONT_BOLD,
+                    alignment=ALIGN_LEFT_TOP if col == 4 else ALIGN_CENTER_TOP, border=BORDER_THIN)
+    style_range(ws, r, r, 5, 9, border=BORDER_THIN)
     r += 1
 
     for idx, entry in enumerate(entries, start=1):
         activity = entry.get('content')
         apply_style(ws.cell(row=r, column=1, value=idx),
-                    FONT_NORMAL, alignment=ALIGN_CENTER, border=BORDER_MEDIUM)
+                    FONT_NORMAL, alignment=ALIGN_CENTER_TOP, border=BORDER_THIN)
         apply_style(ws.cell(row=r, column=2, value=entry['type']),
-                    FONT_NORMAL, alignment=ALIGN_LEFT_CENTER, border=BORDER_MEDIUM)
+                    FONT_NORMAL, alignment=ALIGN_LEFT_TOP, border=BORDER_THIN)
         apply_style(ws.cell(row=r, column=3, value=summary_name(entry['detail'])),
-                    FONT_NORMAL, alignment=ALIGN_LEFT_CENTER, border=BORDER_MEDIUM)
+                    FONT_NORMAL, alignment=ALIGN_LEFT_TOP, border=BORDER_THIN)
 
         ws.merge_cells(start_row=r, start_column=4, end_row=r, end_column=9)
         apply_style(ws.cell(row=r, column=4, value=activity['objectives'] if activity else ''),
-                    FONT_NORMAL, alignment=ALIGN_LEFT_CENTER, border=BORDER_MEDIUM)
-        style_range(ws, r, r, 5, 9, border=BORDER_MEDIUM)
+                    FONT_NORMAL, alignment=ALIGN_LEFT_TOP, border=BORDER_THIN)
+        style_range(ws, r, r, 5, 9, border=BORDER_THIN)
         r += 1
 
     return r
 
 
 def write_detail_header(ws, start_row):
-    """Write the two header rows of the detail table. Returns the next row."""
-    r = start_row
-    headers = {
-        1: 'HOẠT ĐỘNG', 2: 'CHUẨN/MỤC TIÊU CHƯƠNG',
-        3: 'MỤC TIÊU BÀI/ MỤC TIÊU HOẠT ĐỘNG', 4: 'TIÊU CHÍ THÀNH CÔNG',
-        5: 'TÀI LIỆU HỌC TẬP, CHUẨN BỊ', 6: 'CÁC BƯỚC TỔ CHỨC HOẠT ĐỘNG',
-        8: 'ĐÁNH GIÁ', 9: 'PHÂN HÓA',
-    }
-
-    # Every column but F/G spans both header rows; F:G is split into
-    # "Hoạt động" and "Mục tiêu hướng tới" on the second row.
-    for col in [1, 2, 3, 4, 5, 8, 9]:
-        ws.merge_cells(start_row=r, start_column=col, end_row=r + 1, end_column=col)
-    ws.merge_cells(start_row=r, start_column=6, end_row=r, end_column=7)
-
-    for col, text in headers.items():
-        apply_style(ws.cell(row=r, column=col, value=text),
-                    FONT_WHITE_BOLD, FILL_NAVY, ALIGN_CENTER, BORDER_MEDIUM)
-    apply_style(ws.cell(row=r, column=7), FONT_WHITE_BOLD, FILL_NAVY, ALIGN_CENTER, BORDER_MEDIUM)
-    r += 1
-
-    open_bottom = Border(left=MEDIUM_SIDE, right=MEDIUM_SIDE, top=MEDIUM_SIDE)
-    apply_style(ws.cell(row=r, column=6, value='Hoạt động'),
-                FONT_WHITE_BOLD, FILL_NAVY, ALIGN_CENTER, open_bottom)
-    apply_style(ws.cell(row=r, column=7, value='Mục tiêu hướng tới'),
-                FONT_WHITE_BOLD, FILL_NAVY, ALIGN_CENTER, open_bottom)
-    for col in [1, 2, 3, 4, 5, 8, 9]:
-        apply_style(ws.cell(row=r, column=col), FONT_WHITE_BOLD, FILL_NAVY, ALIGN_CENTER, BORDER_MEDIUM)
-
-    return r + 1
+    """Write the header row of the detail table. Returns the next row."""
+    for col, text in enumerate(DETAIL_HEADERS, start=1):
+        apply_style(ws.cell(row=start_row, column=col, value=text),
+                    FONT_HEADER, FILL_NAVY, ALIGN_CENTER_TOP, BORDER_THIN)
+    return start_row + 1
 
 
-def objective_targets(objectives):
-    """Build the "Mục tiêu hướng tới" value from the lesson objectives."""
-    count = len([line for line in objectives.split('\n') if line.strip()])
-    if count <= 1:
-        return 'MT 1'
-    return ', '.join(f'MT{i}' for i in range(1, min(count, 4) + 1))
+def split_items(text):
+    """Split a list field (objectives, success criteria) into its items.
+
+    Items are one per line, usually bulleted. Long items are sometimes
+    hard-wrapped ("Làm quen với giai điệu và nhịp\\nđiệu mới"), so a line
+    that starts in lowercase continues the item above it.
+    """
+    items = []
+    for line in nfc(text or '').strip().strip('"“”').split('\n'):
+        line = line.strip()
+        if not line:
+            continue
+        if items and line[0].islower():
+            items[-1] += ' ' + line
+        else:
+            items.append(line)
+    return items
+
+
+def objective_label(index, objective):
+    """Label an objective "MT<n>: ...", dropping its own bullet or MT label."""
+    text = OBJECTIVE_LABEL.sub('', LIST_BULLET.sub('', objective)).strip()
+    return f'MT{index}: {text}'
 
 
 def write_activity_block(ws, entry, start_row):
-    """Write the detail block of one activity. Returns the next row."""
+    """Write the detail block of one activity. Returns the next row.
+
+    The block has one row per teaching phase (F, with its organisation
+    method in G) or per objective (C), whichever is more. A success
+    criterion goes next to its objective in D when the two lists line up
+    one to one; otherwise the criteria fill D as one merged cell. Methods
+    pair with phases the same way; with no method in the content file,
+    every phase gets DEFAULT_METHOD. The remaining columns are merged down
+    the whole block.
+
+    Column A names the activity as the summary table does, from the
+    schedule: the content file's titles carry stray quotes and notes.
+    """
     activity = entry.get('content')
-    act_type = CATEGORY_TITLES.get(activity['category'], entry['type']) if activity else entry['type']
+    name = summary_name(entry['detail'])
 
     if not activity:
-        name = next((p.strip() for p in reversed(entry['detail'].split('\n')) if p.strip()), '')
-        ws.cell(row=start_row, column=1, value=f'{act_type}\n{name}'.strip())
+        ws.cell(row=start_row, column=1, value=name)
+        ws.cell(row=start_row, column=7, value=DEFAULT_METHOD)
         for col in range(1, 10):
-            apply_style(ws.cell(row=start_row, column=col), FONT_NORMAL,
+            apply_style(ws.cell(row=start_row, column=col), FONT_BOLD if col == 1 else FONT_NORMAL,
                         alignment=ALIGN_LEFT_TOP, border=BORDER_THIN)
         return start_row + 1
 
     phases = activity['phases'] or ['']
-    end_row = start_row + len(phases) - 1
+    objectives = split_items(activity['objectives'])
+    criteria = split_items(activity['criteria'])
+    methods = split_items(activity['method'])
+    if not methods:
+        methods = [DEFAULT_METHOD] * len(phases)
+    end_row = start_row + max(len(phases), len(objectives), 1) - 1
 
-    values = {
-        1: f"{act_type}\n{activity['name']}",
+    merged = {
+        1: name,
         2: activity['standard'],
-        3: activity['objectives'],
-        4: activity['criteria'],
         5: activity['materials'],
-        7: objective_targets(activity['objectives']),
         8: activity['assessment'],
         9: activity['differentiation'],
     }
-    for col, value in values.items():
+    paired = bool(objectives) and len(criteria) == len(objectives)
+    if not paired:
+        merged[4] = activity['criteria']
+    methods_paired = len(methods) == len(phases)
+    if not methods_paired:
+        merged[7] = activity['method']
+
+    for col, value in merged.items():
         ws.cell(row=start_row, column=col, value=value)
         if end_row > start_row:
             ws.merge_cells(start_row=start_row, start_column=col, end_row=end_row, end_column=col)
 
+    for offset, objective in enumerate(objectives):
+        ws.cell(row=start_row + offset, column=3, value=objective_label(offset + 1, objective))
+        if paired:
+            ws.cell(row=start_row + offset, column=4, value=criteria[offset])
     for offset, phase in enumerate(phases):
         ws.cell(row=start_row + offset, column=6, value=phase)
+        if methods_paired:
+            ws.cell(row=start_row + offset, column=7, value=methods[offset])
 
     for row in range(start_row, end_row + 1):
         for col in range(1, 10):
-            apply_style(ws.cell(row=row, column=col), FONT_NORMAL,
+            apply_style(ws.cell(row=row, column=col), FONT_BOLD if col == 1 else FONT_NORMAL,
                         alignment=ALIGN_LEFT_TOP, border=BORDER_THIN)
 
     return end_row + 1
@@ -654,19 +689,19 @@ def write_header(ws, schedule, day, location, start_row=1):
     lines = [
         ('GIÁO ÁN', FONT_TITLE, None, ALIGN_CENTER),
         (f'Dành cho thứ {day["day_num"]}, ngày {date.strftime("%d/%m/%Y")}',
-         FONT_GRAY_BOLD, None, ALIGN_CENTER),
-        (schedule['theme'], FONT_THEME, FILL_RED, ALIGN_CENTER),
-        (f'Cơ sở: {location}', FONT_BOLD, None, ALIGN_LEFT_CENTER),
-        (f'Giáo viên thực hiện: {schedule["teacher"]}', FONT_BOLD, None, ALIGN_LEFT_CENTER),
-        (f'Lớp: {schedule["class_name"]}', FONT_BOLD, None, ALIGN_LEFT_CENTER),
-        ('Các hoạt động trong ngày:', FONT_BOLD, FILL_GREEN, ALIGN_CENTER),
+         FONT_GRAY_BOLD, None, ALIGN_CENTER_TOP),
+        (schedule['theme'], FONT_THEME, FILL_RED, ALIGN_CENTER_TOP),
+        (f'Cơ sở: {location}', FONT_BOLD, None, ALIGN_LEFT_TOP),
+        (f'Giáo viên thực hiện: {schedule["teacher"]}', FONT_BOLD, None, ALIGN_LEFT_TOP),
+        (f'Lớp: {schedule["class_name"]}', FONT_BOLD, None, ALIGN_LEFT_TOP),
+        ('Các hoạt động trong ngày:', FONT_BOLD, FILL_GREEN, ALIGN_CENTER_TOP),
     ]
 
     r = start_row
     for text, font, fill, alignment in lines:
         ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=9)
-        apply_style(ws.cell(row=r, column=1, value=text), font, fill, alignment, BORDER_MEDIUM)
-        style_range(ws, r, r, 2, 9, border=BORDER_MEDIUM)
+        apply_style(ws.cell(row=r, column=1, value=text), font, fill, alignment, BORDER_THIN)
+        style_range(ws, r, r, 2, 9, border=BORDER_THIN)
         r += 1
 
     ws.row_dimensions[start_row].height = 48
@@ -676,9 +711,9 @@ def write_header(ws, schedule, day, location, start_row=1):
 def write_footer(ws, start_row):
     """Write the teacher reflection footer."""
     ws.merge_cells(start_row=start_row, start_column=1, end_row=start_row, end_column=9)
-    apply_style(ws.cell(row=start_row, column=1, value='Suy ngẫm về dạy & học:'),
-                FONT_FOOTER, alignment=Alignment(wrap_text=True), border=BORDER_MEDIUM)
-    style_range(ws, start_row, start_row, 2, 9, border=BORDER_MEDIUM)
+    apply_style(ws.cell(row=start_row, column=1, value=FOOTER_TEXT),
+                FONT_FOOTER, alignment=ALIGN_LEFT_TOP, border=BORDER_THIN)
+    style_range(ws, start_row, start_row, 2, 9, border=BORDER_THIN)
     ws.row_dimensions[start_row].height = 63
     return start_row + 1
 
