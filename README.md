@@ -8,6 +8,14 @@ page per tool. Each tool also has its own CLI.
 | Soạn giáo án | `/giao-an` | `python3 -m tools.giao_an` | [docs/giao_an.md](docs/giao_an.md) |
 | Ghép ảnh hàng loạt | `/ghep-anh` | `python3 -m tools.ghep_anh` | [docs/ghep_anh.md](docs/ghep_anh.md) |
 
+## Other apps
+
+| App | Folder | Docs |
+|-----|--------|------|
+| Hộp quà may mắn (real-time gift box game, React + Apps Script) | `hop-qua/` | [hop-qua/README.md](hop-qua/README.md) |
+
+These are standalone web apps with their own toolchain, not Streamlit pages.
+
 ## Run
 
 ```bash

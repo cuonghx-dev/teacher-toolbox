@@ -1,0 +1,27 @@
+{
+  "name": "hop-qua-may-man",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "node server/node-server.mjs",
+    "build": "vite build && node scripts/bundle-gas.mjs",
+    "test": "node --test server/core.test.mjs",
+    "up": "npm run build && pm2 startOrReload ecosystem.config.cjs && pm2 save",
+    "down": "pm2 delete ecosystem.config.cjs",
+    "logs": "pm2 logs",
+    "url": "curl -s http://127.0.0.1:4040/api/tunnels | node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>console.log(JSON.parse(d).tunnels.map(t=>t.public_url).join('\\n')))\""
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "pm2": "^7.1.4",
+    "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
