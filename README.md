@@ -7,6 +7,7 @@ page per tool. Each tool also has its own CLI.
 |------|------|-----|------|
 | Soạn giáo án | `/giao-an` | `python3 -m tools.giao_an` | [docs/giao_an.md](docs/giao_an.md) |
 | Ghép ảnh hàng loạt | `/ghep-anh` | `python3 -m tools.ghep_anh` | [docs/ghep_anh.md](docs/ghep_anh.md) |
+| Hộp quà may mắn | `/hop-qua` | `python3 -m tools.hop_qua` | [docs/hop_qua.md](docs/hop_qua.md) |
 
 ## Run
 
@@ -29,6 +30,9 @@ tools/
     generator.py       # core logic, no Streamlit dependency
     page.py            # Streamlit page
   ghep_anh/            # same layout: generator.py, page.py, __main__.py
+  hop_qua/             # same layout, plus:
+    web/               # game source (React + Apps Script, Node toolchain)
+    apps_script/       # committed build output of web/, packaged by generator.py
 docs/                  # one doc per tool
 examples/              # sample input files
 ```
