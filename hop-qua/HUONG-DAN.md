@@ -3,16 +3,13 @@
 Trò chơi chạy hoàn toàn miễn phí trên **Google Apps Script + Google Sheets** bằng tài khoản Google của cô.
 Thời gian cài đặt khoảng 10 phút. Không cần cài phần mềm nào.
 
-Cô chỉ cần 3 tệp trong gói tải về từ trang **Hộp quà may mắn** của Teacher Toolbox
-(tên lớp và mật khẩu ban đầu cô nhập ở đó đã được điền sẵn vào `Code.gs`):
+Cô chỉ cần 3 tệp trong thư mục `apps-script/`:
 
 | Tệp | Dán vào đâu |
 |---|---|
 | `Code.gs` | tệp `Code.gs` trong trình soạn Apps Script |
 | `Index.html` | tệp HTML mới tên **Index** |
 | `appsscript.json` | tệp kê khai (manifest), không bắt buộc |
-
-**Đổi tên lớp hoặc mật khẩu ban đầu sau này?** Tải lại gói với thông tin mới, dán đè `Code.gs` rồi triển khai lại (xem “Câu hỏi thường gặp”).
 
 ## Bước 1 – Tạo Google Sheet
 
@@ -21,9 +18,10 @@ Cô chỉ cần 3 tệp trong gói tải về từ trang **Hộp quà may mắn*
 
 ## Bước 2 – Dán mã
 
-1. Trong tab Apps Script, mở tệp `Code.gs`, **xóa hết** nội dung có sẵn, dán toàn bộ nội dung tệp `Code.gs`.
+1. Trong tab Apps Script, mở tệp `Code.gs`, **xóa hết** nội dung có sẵn, dán toàn bộ nội dung tệp `apps-script/Code.gs`.
+   Tìm dòng `className: '',` ở đầu tệp và điền tên lớp, ví dụ `className: 'Mầm 1',` (để trống thì không hiện tên lớp).
 2. Bấm dấu **＋** cạnh chữ “Tệp” → **HTML**, đặt tên đúng là `Index` (không gõ đuôi .html).
-   Xóa nội dung mẫu, dán toàn bộ nội dung tệp `Index.html`.
+   Xóa nội dung mẫu, dán toàn bộ nội dung tệp `apps-script/Index.html`.
 3. Bấm biểu tượng 💾 **Lưu**.
 
 > Mẹo mở tệp `Index.html` để sao chép: mở bằng **Notepad** (Windows) hoặc **TextEdit** (Mac), nhấn Ctrl/Cmd + A rồi Ctrl/Cmd + C.
@@ -53,7 +51,7 @@ Hoặc bấm dòng “Khu vực giáo viên” ở cuối trang trò chơi.
 
 ## Bước 5 – Chuẩn bị trước giờ chơi
 
-1. Mở link quản trị, đăng nhập bằng mật khẩu ban đầu (cô đã chọn khi tải gói; mặc định **`hopqua`**).
+1. Mở link quản trị, đăng nhập bằng mật khẩu mặc định **`hopqua`**.
 2. **Đổi mật khẩu ngay** (mục “Đổi mật khẩu quản trị”) để phụ huynh không vào được.
 3. Ở mục **Danh sách học sinh**: dán tên các bé, **mỗi dòng một tên** (2–40 bé), giữ số vé tham dự là **3**, bấm **Lưu danh sách**.
    - Tên trùng nhau cần thêm ký tự phân biệt, ví dụ “Minh Anh A”, “Minh Anh B”.
@@ -85,7 +83,7 @@ Toàn bộ kết quả bị xóa, danh sách học sinh giữ nguyên, phần th
 Phải triển khai lại: **Triển khai → Quản lý triển khai → ✏️ Chỉnh sửa → Phiên bản: Phiên bản mới → Triển khai**. Link giữ nguyên.
 
 **Quên mật khẩu quản trị?**
-Trong Apps Script: ⚙️ **Cài đặt dự án → Thuộc tính tập lệnh**, xóa dòng `ADMIN_PASSWORD`. Mật khẩu trở về mật khẩu ban đầu trong `Code.gs`.
+Trong Apps Script: ⚙️ **Cài đặt dự án → Thuộc tính tập lệnh**, xóa dòng `ADMIN_PASSWORD`. Mật khẩu trở về `hopqua`.
 
 **Phụ huynh có xem trước được phần thưởng không?**
 Không. Phần thưởng chỉ nằm trên máy chủ Google; trình duyệt chỉ nhận nội dung của những hộp đã mở.

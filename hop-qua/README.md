@@ -1,14 +1,13 @@
 # Hộp quà may mắn – game source
 
 Real-time "lucky gift box" game for a class. React front end, Google Apps Script back end.
-The toolbox page (`tools/hop_qua/page.py`) only packages the built output in `../apps_script/`;
-this folder is where the game is developed. Teacher-facing guide (Vietnamese): [../HUONG-DAN.md](../HUONG-DAN.md).
+Teacher-facing deployment guide (Vietnamese): [HUONG-DAN.md](HUONG-DAN.md).
 
 ## Architecture
 
 - `server/core.js` — all game rules (prize shuffle, name claims, box locking, admin actions).
   Plain script with injected storage/lock/clock, so the same source runs in Apps Script, the Node server and tests.
-  `GAME_CONFIG.className` and `GAME_CONFIG.defaultPassword` are rewritten per class by `../generator.py`.
+  `GAME_CONFIG.className` is the class name shown in the header and on the ticket (`''` hides it).
 - `server/gas.js` — Apps Script adapter: state in Script Properties, writes serialized by `LockService`,
   results mirrored to a "Kết quả" sheet, `doGet` serves `Index.html`, `api(action, payload)` is the only RPC.
 - `server/node-server.mjs` — self-hosted alternative: serves `dist/index.html` and `POST /api`,
@@ -27,10 +26,11 @@ npm install
 npm run server  # Node backend on :3006 (needed by dev)
 npm run dev     # Vite dev server, proxies /api to :3006 (#admin for admin, password hopqua)
 npm test        # core rule tests
-npm run build   # writes ../apps_script/{Code.gs,Index.html,appsscript.json}; commit them
+npm run build   # writes apps-script/{Code.gs,Index.html,appsscript.json}
 ```
 
-Always run `npm run build` and commit `../apps_script/` after changing the game: the toolbox serves that output.
+Deploy by pasting `apps-script/*` into an Apps Script project bound to a Google Sheet (see HUONG-DAN.md),
+or with `clasp push` from `apps-script/`.
 
 ## Self-hosting with pm2 + ngrok
 

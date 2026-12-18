@@ -14,7 +14,6 @@ var GAME_CONFIG = {
   minStudents: 2,
   maxStudents: 40,
   // Class name shown in the header and on the golden ticket; '' hides it.
-  // tools/hop_qua/generator.py rewrites this line and defaultPassword when packaging for a class.
   className: '',
   defaultPassword: 'hopqua',
   maxMessages: 60,

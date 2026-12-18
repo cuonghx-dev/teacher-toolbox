@@ -1,5 +1,5 @@
 /*
- * Google Apps Script adapter. Appended after core.js into Code.gs (tools/hop_qua/apps_script/).
+ * Google Apps Script adapter. Appended after core.js into apps-script/Code.gs.
  *
  * Source of truth: Script Properties (fast, read under LockService for every write).
  * Mirror for teachers: a "Kết quả" sheet in the bound spreadsheet (if the script is bound).
