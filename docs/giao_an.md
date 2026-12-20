@@ -220,7 +220,14 @@ Column G pairs with the phases the same way, from an optional
 today, so every phase row gets `Dạy học trực tiếp, Dạy học truy vấn`; so does
 the placeholder row of an activity with no content.
 
-Row heights are left unset so Excel auto-fits the wrapped text on open.
+Every row gets an explicit height estimated from its text (`fit_row_heights`).
+Excel never auto-fits a row for a merged cell, and Google Sheets exports such
+rows at 15.75pt, so without it the summary rows (merged D:I) and detail blocks
+(merged down several rows) open clipped to one line. A merged-down cell that
+needs more room than its rows hold spreads the extra height evenly over them.
+The estimate leans tall, so some rows end with blank space. Excel caps a row at
+409pt: a single cell with more text than that (a long `Hoạt động` phase) still
+shows in full in Google Sheets but is cut off in Excel.
 
 ---
 

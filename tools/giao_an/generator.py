@@ -24,6 +24,7 @@ See docs/giao_an.md for full documentation.
 """
 
 import argparse
+import math
 import os
 import re
 import sys
@@ -32,6 +33,7 @@ from datetime import datetime, timedelta
 
 import openpyxl
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.utils import get_column_letter
 
 # Day columns in the schedule sheet: Mon-Fri = C-G.
 DAY_COLUMNS = {0: 3, 1: 4, 2: 5, 3: 6, 4: 7}
@@ -73,6 +75,10 @@ FILL_NAVY = PatternFill(start_color='FF1F3864', end_color='FF1F3864', fill_type=
 ALIGN_CENTER = Alignment(horizontal='center', vertical='center', wrap_text=True)
 ALIGN_CENTER_TOP = Alignment(horizontal='center', vertical='top', wrap_text=True)
 ALIGN_LEFT_TOP = Alignment(horizontal='left', vertical='top', wrap_text=True)
+
+# Row heights (points) set by fit_row_heights.
+MIN_ROW_HEIGHT = 15.0
+ROW_PADDING = 6
 
 DEFAULT_LOCATION = 'Trường mầm non Vinschool Times City T1 - T2'
 
@@ -731,6 +737,70 @@ def set_sheet_properties(ws):
     ws.page_margins.bottom = 0.75
 
 
+def text_height(text, width, size):
+    """Estimated height in points of wrapped text in a cell `width` chars wide.
+
+    Each line of the text wraps on its own; a character is taken as a bit
+    wider than the "0" that column widths are measured in, so the estimate
+    leans tall rather than clipping the last line.
+    """
+    usable = max(width - 1.5, 4) * 11 / size
+    lines = sum(max(1, math.ceil(len(line.strip()) * 1.12 / usable))
+                for line in str(text).split('\n'))
+    return lines * size * 1.36 + (ROW_PADDING if lines > 1 else 0)
+
+
+def fit_row_heights(ws):
+    """Give every row an explicit height that shows all of its text.
+
+    Excel never auto-fits a row for a merged cell, and Google Sheets exports
+    such rows at the default 15.75pt, so the summary rows (merged D:I) and
+    detail blocks (merged down several rows) came out clipped to one line.
+    A merged-down cell that needs more than its rows hold spreads the rest
+    evenly over them. Heights already set (title, footer) are kept as
+    minimums.
+    """
+    width = lambda col: ws.column_dimensions[get_column_letter(col)].width or 8.43
+    tall, wide = {}, {}
+    for rng in ws.merged_cells.ranges:
+        if rng.max_row > rng.min_row:
+            for row in range(rng.min_row, rng.max_row + 1):
+                for col in range(rng.min_col, rng.max_col + 1):
+                    tall[(row, col)] = rng
+        else:
+            wide[(rng.min_row, rng.min_col)] = rng
+
+    heights = {}
+    for row in range(1, ws.max_row + 1):
+        height = max(ws.row_dimensions[row].height or 0, MIN_ROW_HEIGHT)
+        for col in range(1, ws.max_column + 1):
+            cell = ws.cell(row=row, column=col)
+            if cell.value in (None, '') or (row, col) in tall:
+                continue
+            rng = wide.get((row, col))
+            span = range(col, (rng.max_col if rng else col) + 1)
+            height = max(height, text_height(cell.value, sum(width(c) for c in span),
+                                             cell.font.sz or 11))
+        heights[row] = height
+
+    for rng in ws.merged_cells.ranges:
+        if rng.max_row == rng.min_row:
+            continue
+        cell = ws.cell(row=rng.min_row, column=rng.min_col)
+        if cell.value in (None, ''):
+            continue
+        rows = range(rng.min_row, rng.max_row + 1)
+        need = text_height(cell.value, sum(width(c) for c in range(rng.min_col, rng.max_col + 1)),
+                           cell.font.sz or 11)
+        missing = need - sum(heights[row] for row in rows)
+        if missing > 0:
+            for row in rows:
+                heights[row] += missing / len(rows)
+
+    for row, height in heights.items():
+        ws.row_dimensions[row].height = round(height, 2)
+
+
 def build_sheet(ws, schedule, day, entries, location):
     """Build one weekday sheet: header, summary table, detail table, footer."""
     r = write_header(ws, schedule, day, location)
@@ -740,6 +810,7 @@ def build_sheet(ws, schedule, day, entries, location):
         r = write_activity_block(ws, entry, r)
     write_footer(ws, r)
     set_sheet_properties(ws)
+    fit_row_heights(ws)
 
 
 # ============================================================
